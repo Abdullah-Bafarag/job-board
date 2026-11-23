@@ -1,0 +1,8 @@
+{
+    "editor.acceptSuggestionOnEnter": "smart",
+    "editor.inlineSuggest.edits.showCollapsed": true,
+    "editor.inlineSuggest.experimental.showOnSuggestConflict": "always",
+    "editor.quickSuggestions": {
+        "strings": "on"
+    }
+}
