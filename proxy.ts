@@ -11,7 +11,9 @@ export function proxy(request: NextRequest) {
 
     console.log(`Proxy request: ${host} ${pathname}`);
 
-    const isAdminHost = host.includes("admin.");
+    const isAdminHost = host.includes(
+      "job-board-blush-sigma-admin.vercel.app",
+    );
     if (isAdminHost) {
         console.log("[isAdminHost] Redirecting to dashboard page");
         return NextResponse.redirect(new URL('/dashboard', request.url));
