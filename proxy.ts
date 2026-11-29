@@ -3,7 +3,6 @@ import type { NextRequest } from "next/server";
 
 export function proxy(request: NextRequest) {
   const host = request.nextUrl.hostname.toLowerCase();
-  const url = request.nextUrl;
   const pathname = request.nextUrl.pathname;
 
   const adminHost = "job-board-blush-sigma-admin.vercel.app";
@@ -26,9 +25,11 @@ export function proxy(request: NextRequest) {
   // CLIENT WEBSITE
   if (host === clientHost) {
     // Send dashboard visitors to the separate admin website.
-    
+    if (pathname === "/dashboard" || pathname.startsWith("/dashboard/")) {
+      const destination = new URL('/');
 
-      return NextResponse.redirect(new URL('/', request.url));
+      return NextResponse.redirect(destination);
+    }
   }
 
   return NextResponse.next();
