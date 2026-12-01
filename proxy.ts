@@ -1,40 +1,30 @@
+import { console } from "inspector";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 export function proxy(request: NextRequest) {
   const host = request.nextUrl.hostname.toLowerCase();
   const pathname = request.nextUrl.pathname;
+  const url = request.nextUrl;
+  // const adminHost = "job-board-blush-sigma-admin.vercel.app";
+  // const clientHost = "job-board-blush-sigma.vercel.app";
 
-  const adminHost = "job-board-blush-sigma-admin.vercel.app";
-  const clientHost = "job-board-blush-sigma.vercel.app";
-
-  // ADMIN WEBSITE
-  if (host === adminHost) {
-    // Only rewrite the homepage to the dashboard.
-    // Do NOT rewrite /dashboard to itself.
-    if (pathname === "/") {
-      const destination = request.nextUrl.clone();
-      destination.pathname = "/dashboard";
-
-      return NextResponse.rewrite(destination);
-    }
-
-    return NextResponse.next();
+  const isAdminHost = host === "job-board-blush-sigma-admin.vercel.app";
+  if (isAdminHost && pathname.includes('/dashboard')) {
+    console.log("[isAdminHost] Redirecting to dashboard");
+    return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 
-  // CLIENT WEBSITE
-  if (host === clientHost) {
-    // Send dashboard visitors to the separate admin website.
-    if (pathname === "/dashboard" || pathname.startsWith("/dashboard/")) {
-      const destination = new URL('/');
-
-      return NextResponse.redirect(destination);
-    }
+  const isClientHost = host === "job-board-blush-sigma.vercel.app";
+  if (isClientHost && pathname.includes("/dashboard")) {
+    console.log("[isClientHost] Redirecting to home");
+    return NextResponse.redirect(new URL("/", request.url));
   }
+ 
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/((?!api/|_next/static|_next/image|favicon.ico|sw\\.js).*)"],
+  matcher: ["/((?!api/|_next/static|_next/image|favicon\\.ico|sw\\.js).*)"],
 };
